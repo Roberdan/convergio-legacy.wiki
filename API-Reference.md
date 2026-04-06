@@ -1,6 +1,6 @@
 # API Reference
 
-Auto-generated from source on 2026-04-05.
+Auto-generated from source on 2026-04-06.
 
 ## Endpoints
 
