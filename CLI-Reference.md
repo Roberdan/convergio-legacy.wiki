@@ -1,6 +1,6 @@
 # CLI Reference
 
-The `cvg` CLI is a pure HTTP client — it talks to the daemon via REST API. No internal imports.
+The `cvg` CLI is a pure HTTP client -- it talks to the daemon via REST API. No internal imports.
 
 ## Global Options
 
@@ -44,6 +44,7 @@ cvg <command> --help # Show command help
 | `cvg task create` | Create task |
 | `cvg task submit <id>` | Submit task for review |
 | `cvg task approve <id>` | Approve a task |
+| `cvg task complete <id>` | Mark task complete (sets evidence + submits) |
 
 ### Agent Operations
 
@@ -53,14 +54,15 @@ cvg <command> --help # Show command help
 | `cvg agent spawn` | Spawn a new agent |
 | `cvg agent stop <id>` | Stop an agent |
 | `cvg agent history` | Agent activity history |
+| `cvg agent catalog` | Show available agent templates |
 
 ### Deploy & Upgrade
 
 | Command | Description |
 |---------|-------------|
 | `cvg deploy upgrade` | Upgrade to latest version |
-| `cvg deploy upgrade --version v1.1.0` | Upgrade to specific version |
-| `cvg deploy push-all --version v1.1.0 --peers host1,host2` | Upgrade all peers |
+| `cvg deploy upgrade --version v2.0.0` | Upgrade to specific version |
+| `cvg deploy push-all --version v2.0.0 --peers host1,host2` | Upgrade all peers |
 | `cvg deploy status` | Current version and last upgrade |
 | `cvg deploy history` | Upgrade history |
 
