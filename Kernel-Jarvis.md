@@ -22,6 +22,81 @@ WatchdogConfig {
 
 Only authorized chat IDs receive responses. Unauthorized messages are logged and ignored.
 
+## Org-as-Knowledge Interface
+
+Any Convergio org can answer questions about itself through the kernel's intent classification and grounded inference pipeline. This feature exposes org knowledge (mission, objectives, agents) without requiring direct access to the org's internal data.
+
+### How it works
+
+```
+Question → classify-intent → factual + confidence ≥ 0.7?
+                                 ↓ yes                  ↓ no
+                         grounded-infer          escalated=true (cloud hint)
+                              ↓
+                    {answer, agent: "jarvis-mlx"}
+```
+
+1. The org's mission, objectives, and active agents are loaded as context.
+2. The question is classified via `POST /api/kernel/classify-intent`.
+3. If intent is `factual` and confidence ≥ 0.7: answered locally by Jarvis/MLX (fast, free).
+4. Otherwise: `escalated=true` is returned — the caller decides whether to escalate to a cloud model.
+
+### Endpoint
+
+```
+POST /api/orgs/:id/ask
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "question": "come creo un piano?", "escalate": false }
+```
+
+**Response:**
+
+```json
+{
+  "answer": "Per creare un piano usa `cvg plan create <name>`...",
+  "intent": "factual",
+  "confidence": 0.92,
+  "escalated": false,
+  "agent": "jarvis-mlx",
+  "latency_ms": 312
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `answer` | `string \| null` | Answer text, or null when escalated |
+| `intent` | `string` | Classified intent (`factual`, `escalation`) |
+| `confidence` | `float` | Confidence score (0.0–1.0) |
+| `escalated` | `bool` | True when cloud model is recommended |
+| `agent` | `string` | Which agent answered (`jarvis-mlx` or `claude`) |
+| `latency_ms` | `int` | Total response time in milliseconds |
+
+Pass `"escalate": true` to force cloud escalation regardless of confidence.
+
+### CLI
+
+```bash
+# Ask a question about an org
+cvg org ask convergio "come creo un piano?"
+
+# Force escalation to cloud model
+cvg org ask convergio "what is the security architecture?" --escalate
+
+# Human-readable output
+cvg org ask convergio "status?" --human
+```
+
+### Kernel endpoints used internally
+
+| Endpoint | Purpose |
+|----------|---------|
+| `POST /api/kernel/classify-intent` | Classifies question → `{intent, confidence}` |
+| `POST /api/kernel/grounded-infer` | Generates grounded answer from org context |
+
+These endpoints are called by `convergio-org` via HTTP — `convergio-org` does **not** import `convergio-kernel` directly (ADR-031).
+
 ## Intent Classification
 
 Jarvis classifies incoming messages into 12 intent categories:
