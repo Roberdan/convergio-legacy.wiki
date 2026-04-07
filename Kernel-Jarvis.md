@@ -95,7 +95,7 @@ cvg org ask convergio "status?" --human
 | `POST /api/kernel/classify-intent` | Classifies question → `{intent, confidence}` |
 | `POST /api/kernel/grounded-infer` | Generates grounded answer from org context |
 
-These endpoints are called by `convergio-org` via HTTP — `convergio-org` does **not** import `convergio-kernel` directly (ADR-031).
+These endpoints are called by `convergio-org` via HTTP — `convergio-org` does **not** import `convergio-kernel` directly (ADR-032).
 
 ## Intent Classification
 
