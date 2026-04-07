@@ -55,14 +55,14 @@ cvg setup
 
 The wizard guides you through 8 steps:
 
-1. **Node name** -- auto-detected from hostname
-2. **Role** -- all | orchestrator | kernel | voice | worker
-3. **Network** -- LAN or Tailscale (offers to install if missing)
-4. **Inference** -- MLX local (macOS only), Cloud API, or both
-5. **Telegram** -- Bot token for Jarvis watchdog (kernel/all roles)
-6. **Config** -- writes `~/.convergio/config.toml` (backs up existing)
-7. **Service** -- installs as launchd (macOS) or systemd (Linux)
-8. **Mesh join** -- connects to existing mesh (non-standalone roles)
+1. **Node name** — auto-detected from hostname
+2. **Role** — all | orchestrator | kernel | voice | worker
+3. **Network** — LAN or Tailscale (offers to install if missing)
+4. **Inference** — MLX local (macOS only), Cloud API, or both
+5. **Telegram** — Bot token for Jarvis watchdog (kernel/all roles)
+6. **Config** — writes `~/.convergio/config.toml` (backs up existing)
+7. **Service** — installs as launchd (macOS) or systemd (Linux)
+8. **Mesh join** — connects to existing mesh (non-standalone roles)
 
 Skip prompts with defaults: `cvg setup --defaults`
 
@@ -85,66 +85,6 @@ cvg status
 
 Default port: **8420**
 
-## MCP Setup (Jarvis Model Context Protocol)
-
-Convergio v2.0.0 exposes an MCP server so any MCP-compatible client (Claude Desktop, VS Code, etc.) can interact with the daemon natively.
-
-### Configure MCP in your client
-
-Add the following to your MCP client configuration (e.g. `~/.claude/mcp_servers.json` for Claude Desktop):
-
-```json
-{
-  "convergio": {
-    "url": "http://localhost:8420/api/kernel/jarvis/mcp",
-    "transport": "sse"
-  }
-}
-```
-
-### Configure Jarvis MCP in the daemon
-
-```bash
-# Set Jarvis config via API
-curl -X POST http://localhost:8420/api/kernel/jarvis/config \
-  -H "Content-Type: application/json" \
-  -d '{"mcp_enabled": true, "telegram_enabled": true}'
-```
-
-Or in `~/.convergio/config.toml`:
-
-```toml
-[kernel.jarvis]
-mcp_enabled = true
-telegram_enabled = true
-```
-
-## Skill Commands
-
-Skills are reusable prompt templates available to agents. View and use them:
-
-```bash
-# List available skills
-cvg skill list
-
-# Get a skill prompt (via API)
-curl http://localhost:8420/api/skills/solve/prompt
-```
-
-## Daemon Background Loops
-
-When the daemon starts, it automatically runs several background loops (depending on node role):
-
-| Loop | Interval | Purpose |
-|------|----------|---------|
-| Plan Executor | 30s | Finds pending tasks, spawns agents |
-| Plan Sequencer | 30s | Auto-starts plans when dependencies met |
-| Agent Health | 60s | Detects stuck tasks, reverts for retry |
-| Validator | 30s | Processes validation queue |
-| Reaper | 5min | Cleans up dead agents and worktrees |
-
-These loops require no configuration -- they start automatically based on the node's role.
-
 ## Directory Structure
 
 | Path | Platform | Purpose |
@@ -158,6 +98,6 @@ These loops require no configuration -- they start automatically based on the no
 
 ## Next Steps
 
-- [CLI Reference](CLI-Reference) -- all available commands
-- [Node Roles](Node-Roles) -- configure your node's purpose
-- [Cockpit UI](Cockpit-UI) -- open `http://localhost:8420/cockpit`
+- [CLI Reference](CLI-Reference) — all available commands
+- [Node Roles](Node-Roles) — configure your node's purpose
+- [Cockpit UI](Cockpit-UI) — open `http://localhost:8420/cockpit`
