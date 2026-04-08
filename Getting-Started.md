@@ -15,11 +15,11 @@ Download the latest binary for your platform from [Releases](https://github.com/
 
 | Platform | Asset |
 |----------|-------|
-| macOS (Apple Silicon) | `convergio-v2.5.3-aarch64-apple-darwin.tar.gz` |
-| macOS (Intel) | `convergio-v2.5.3-x86_64-apple-darwin.tar.gz` |
-| Linux (x86_64) | `convergio-v2.5.3-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux (ARM64) | `convergio-v2.5.3-aarch64-unknown-linux-gnu.tar.gz` |
-| Windows | `convergio-v2.5.3-x86_64-pc-windows-msvc.zip` |
+| macOS (Apple Silicon) | `convergio-v2.5.4-aarch64-apple-darwin.tar.gz` |
+| macOS (Intel) | `convergio-v2.5.4-x86_64-apple-darwin.tar.gz` |
+| Linux (x86_64) | `convergio-v2.5.4-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux (ARM64) | `convergio-v2.5.4-aarch64-unknown-linux-gnu.tar.gz` |
+| Windows | `convergio-v2.5.4-x86_64-pc-windows-msvc.zip` |
 
 ```bash
 # macOS/Linux
