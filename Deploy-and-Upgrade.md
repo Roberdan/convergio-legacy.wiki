@@ -2,6 +2,20 @@
 
 Convergio supports self-upgrade from GitHub Releases, fleet-wide push upgrades, and automated update notifications.
 
+## Release Please (CI)
+
+On every push to `main`, the Release Please workflow:
+
+1. Creates a version-bump PR (if releasable conventional commits exist)
+2. Auto-merges the PR
+3. On the next real commit, detects the merged PR and creates the GitHub Release + tag
+
+**Loop prevention**: the workflow skips when triggered by its own `chore(main): release` commits, preventing the auto-merge feedback loop.
+
+## Git Hook Fleet Sync
+
+The post-merge git hook (`scripts/hooks/post-merge.sh`) provides zero-touch fleet upgrades during development. After every `git pull` on main, it automatically rebuilds and restarts the daemon on all mesh nodes via SSH. See [Mesh Networking](Mesh-Networking#post-merge-auto-sync) for details.
+
 ## Self-Upgrade
 
 ```bash

@@ -106,6 +106,36 @@ Nodes advertise their capabilities through the mesh. The capability system suppo
 - Role-based configuration via `/api/mesh/role-config`
 - Convergence tracking across the cluster
 
+## Post-Merge Auto-Sync
+
+The `scripts/hooks/post-merge.sh` hook automatically keeps all mesh nodes aligned after every `git pull` on main. The hook runs in the post-merge git phase and performs:
+
+1. **Local rebuild** — `cargo build --release` for daemon and MCP server
+2. **Local restart** — kills running daemon, starts new binary, verifies health
+3. **Local heartbeat** — sends heartbeat so the mesh picks up the new version
+4. **Parallel peer sync** — for each peer in the registry:
+   - SSH pull + build + daemon restart + health check
+   - Uses `BatchMode=yes` — skips unreachable peers without blocking
+
+### Peer Registry
+
+Peers are configured as an array in the hook script:
+
+```bash
+MESH_PEERS=(
+    "roberdandev@Roberdans-MacBook-Pro-M1.local:/Users/roberdandev/GitHub/convergio"
+    "roberdan@omarchy:~/GitHub/convergio"
+)
+```
+
+To add a new node, append an entry in `"user@host:repo_path"` format and ensure SSH key auth is set up (`ssh-copy-id`).
+
+### Install
+
+```bash
+ln -sf ../../scripts/hooks/post-merge.sh .git/hooks/post-merge
+```
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
