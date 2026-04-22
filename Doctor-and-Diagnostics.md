@@ -65,4 +65,4 @@ The companion stress test suite (`cargo test --features stress-tests --test stre
 
 ## ADR
 
-See [ADR-025: Doctor System + Stress Test Suite](../docs/adr/ADR-025-doctor-stress-tests.md)
+See [ADR-015: Doctor System + Stress Test Suite](../docs/adr/ADR-015-doctor-stress-tests.md)
